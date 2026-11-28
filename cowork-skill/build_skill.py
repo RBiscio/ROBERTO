@@ -99,7 +99,7 @@ division_lines = "\n".join(
 
 skill_md = f"""---
 name: agency-agents
-description: Router di {total} agenti specialisti (The Agency) in 18 reparti — marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, legale/HR, sanità, ricerca, project management, testing, game dev, GIS. Usala all'inizio di OGNI richiesta di lavoro professionale (scrivere, analizzare, pianificare, progettare, rivedere, strategia, campagne, report, codice, documenti): sceglie lo specialista giusto, ne adotta metodo e formato di output e lo dichiara. Skip per chiacchiere o domande banali. Use at the start of every professional task to pick and apply the right specialist persona.
+description: Router di {total} agenti specialisti (marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, HR, legale). Usala a ogni richiesta di lavoro per scegliere lo specialista giusto.
 ---
 
 # The Agency: router di agenti specialisti
@@ -141,4 +141,6 @@ with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
 
 print("agenti:", total, "reparti:", len(rows))
 print("zip:", zpath, os.path.getsize(zpath) // 1024, "KB")
-print("desc len:", len(re.search(r"^description: (.*)$", skill_md, re.M).group(1)))
+dl = len(re.search(r"^description: (.*)$", skill_md, re.M).group(1))
+print("desc len:", dl)
+assert dl <= 200, "description oltre 200 caratteri"
