@@ -1,0 +1,7 @@
+{
+  "name": "agency-agents",
+  "version": "1.0.0",
+  "description": "283 agenti specialisti (The Agency) in 18 reparti, più una skill che sceglie l'agente giusto a ogni richiesta di lavoro. Fonte: msitarzewski/agency-agents (MIT).",
+  "author": { "name": "RBiscio" },
+  "license": "MIT"
+}
