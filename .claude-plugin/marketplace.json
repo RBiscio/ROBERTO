@@ -1,0 +1,12 @@
+{
+  "name": "roberto-plugins",
+  "description": "Plugin personali di RBiscio",
+  "owner": { "name": "RBiscio" },
+  "plugins": [
+    {
+      "name": "agency-agents",
+      "source": "./plugins/agency-agents",
+      "description": "283 agenti specialisti in 18 reparti (marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, HR, legale) e una skill che li sceglie a ogni richiesta."
+    }
+  ]
+}

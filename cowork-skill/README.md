@@ -11,9 +11,17 @@ Skill per Claude Cowork che contiene 283 agenti specialisti in 18 reparti (fonte
 
 ## Installazione in Cowork
 
-1. Scarica `agency-agents.zip` da questo repository (branch `claude/nifty-hamilton-67j7bq`, cartella `cowork-skill/`).
-2. In Claude (app desktop) apri Impostazioni, sezione Capacità / Skills, e carica lo zip. Il nome della voce può cambiare con la versione dell'app.
-3. Attiva la skill `agency-agents`.
+Passaggi dalla guida ufficiale (https://support.claude.com/en/articles/12512180-use-skills-in-claude):
+
+1. Scarica `agency-agents.zip` da questo repository (cartella `cowork-skill/`).
+2. Prerequisito: in Impostazioni → Capacità attiva "Crea e modifica file" (esecuzione di codice). Senza, la sezione Skills non compare o resta grigia.
+3. Apri **Customize → Skills** (anche dalla barra laterale di Cowork).
+4. Clicca "+", poi "+ Create skill", poi "Upload a skill".
+5. Carica `agency-agents.zip` e attiva l'interruttore della skill.
+
+Se la voce per caricare non c'è, su Team ed Enterprise un amministratore può aver disattivato le skill create dagli utenti.
+
+Note sul pacchetto: la cartella nello zip si chiama `agency-agents`, come il campo `name` della skill, e la `description` è sotto i 200 caratteri richiesti dalla guida.
 
 ## Farla partire a ogni richiesta
 

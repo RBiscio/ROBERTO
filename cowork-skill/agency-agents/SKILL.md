@@ -1,6 +1,6 @@
 ---
 name: agency-agents
-description: Router di 283 agenti specialisti (The Agency) in 18 reparti — marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, legale/HR, sanità, ricerca, project management, testing, game dev, GIS. Usala all'inizio di OGNI richiesta di lavoro professionale (scrivere, analizzare, pianificare, progettare, rivedere, strategia, campagne, report, codice, documenti): sceglie lo specialista giusto, ne adotta metodo e formato di output e lo dichiara. Skip per chiacchiere o domande banali. Use at the start of every professional task to pick and apply the right specialist persona.
+description: Router di 283 agenti specialisti (marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, HR, legale). Usala a ogni richiesta di lavoro per scegliere lo specialista giusto.
 ---
 
 # The Agency: router di agenti specialisti
