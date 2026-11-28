@@ -7,6 +7,17 @@
       "name": "agency-agents",
       "source": "./plugins/agency-agents",
       "description": "283 agenti specialisti in 18 reparti (marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, HR, legale) e una skill che li sceglie a ogni richiesta."
+    },
+    {
+      "name": "ruflo-core",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ruvnet/ruflo.git",
+        "path": "plugins/ruflo-core",
+        "ref": "main",
+        "sha": "df1204f53829568e59da0f69f637bd97905f4b24"
+      },
+      "description": "Ruflo (ex Claude Flow), plugin base: server MCP con 300+ strumenti, 4 agenti, 5 skill e hook. Esterno, mantenuto in ruvnet/ruflo e fissato al commit df1204f."
     }
   ]
 }
