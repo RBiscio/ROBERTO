@@ -11,6 +11,11 @@
       "description": "283 agenti specialisti in 18 reparti (marketing, vendite, finanza, prodotto, design, ingegneria, sicurezza, HR, legale) e una skill che li sceglie a ogni richiesta."
     },
     {
+      "name": "harness2",
+      "source": "./plugins/harness2",
+      "description": "Applica a ogni richiesta di lavoro il metodo Proponi–Prova–Componi di Harness² (Google Research), senza chiamate a modelli esterni."
+    },
+    {
       "name": "ruflo-core",
       "source": {
         "source": "git-subdir",

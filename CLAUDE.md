@@ -12,3 +12,7 @@ Reparti: academic, design, engineering, finance, game-development, gis, healthca
 3. Se nessun agente è pertinente, rispondi direttamente.
 4. Dì all'utente, in una riga, quale agente hai usato.
 5. Se l'utente nomina un agente o un reparto, usa quello.
+
+## Metodo Harness²
+
+Per ogni lavoro sostanziale (più passaggi, documento, codice, analisi, decisione) applica il metodo in `plugins/harness2/skills/harness2/SKILL.md`. Per domande brevi e modifiche banali rispondi direttamente.
