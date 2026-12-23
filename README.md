@@ -2,7 +2,28 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Create a `.env` file:
+
+```bash
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="" # required: paste the output of `openssl rand -base64 32`
+```
+
+Install the dependencies and create the database:
+
+```bash
+npm install
+npx prisma migrate deploy
+```
+
+Every new account is a customer. To create an administrator, register normally and then run:
+
+```bash
+npm run make-admin -- you@example.com
+```
+
+Then run the development server:
 
 ```bash
 npm run dev

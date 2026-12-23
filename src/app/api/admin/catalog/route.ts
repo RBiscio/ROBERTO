@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { prisma } from "@/lib/prisma";
+import { parsePrice } from "@/lib/price";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
@@ -22,25 +23,38 @@ export async function POST(req: Request) {
   try {
     const products = await req.json();
 
-    // In a real app we might validate the payload here
-    let count = 0;
+    const rows = [];
+    const invalid: string[] = [];
     for (const item of products) {
       if (!item.name || !item.category || item.baseCost == null || item.printCost == null) {
         continue;
       }
-      await prisma.product.create({
-        data: {
-          name: item.name,
-          category: item.category,
-          baseCost: parseFloat(item.baseCost),
-          printCost: parseFloat(item.printCost),
-          stock: item.stock ? parseInt(item.stock) : 0,
-        }
+      const baseCost = parsePrice(item.baseCost);
+      const printCost = parsePrice(item.printCost);
+      if (baseCost === null || printCost === null) {
+        invalid.push(`${item.name} (${item.baseCost} / ${item.printCost})`);
+        continue;
+      }
+      rows.push({
+        name: item.name,
+        category: item.category,
+        baseCost,
+        printCost,
+        stock: item.stock ? parseInt(item.stock) : 0,
       });
-      count++;
     }
 
-    return NextResponse.json({ message: `Successfully imported ${count} products` });
+    // Un solo prezzo non valido blocca tutta l'importazione: niente cataloghi a metà.
+    if (invalid.length > 0) {
+      return NextResponse.json(
+        { message: `Import cancelled, invalid prices: ${invalid.join(", ")}` },
+        { status: 400 }
+      );
+    }
+
+    await prisma.$transaction(rows.map((data) => prisma.product.create({ data })));
+
+    return NextResponse.json({ message: `Successfully imported ${rows.length} products` });
   } catch (error) {
     console.error("Error importing catalog:", error);
     return new NextResponse("Internal Server Error", { status: 500 });

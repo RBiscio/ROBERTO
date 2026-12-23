@@ -21,13 +21,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "User with this email or fiscal code already exists" }, { status: 400 });
     }
 
-    // Force all new registrations through this endpoint to be CUSTOMER
-    const assignedRole = "CUSTOMER";
-
-    // Exception: If this is the absolute first user ever, make them ADMIN
-    const userCount = await prisma.user.count();
-    const finalRole = userCount === 0 ? "ADMIN" : assignedRole;
-
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await prisma.user.create({
@@ -37,7 +30,7 @@ export async function POST(req: Request) {
         email,
         fiscalCode,
         password: hashedPassword,
-        role: finalRole,
+        role: "CUSTOMER", // admins are promoted only with `npm run make-admin`,
       },
     });
 

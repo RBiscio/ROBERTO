@@ -55,7 +55,8 @@ export default function AdminCatalog() {
             alert("Catalog imported successfully");
             fetchProducts();
           } else {
-            alert("Error importing catalog");
+            const data = await res.json().catch(() => null);
+            alert(data?.message ?? "Error importing catalog");
           }
         } catch(err) {
             alert("Error importing catalog");
