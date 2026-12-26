@@ -1,0 +1,7 @@
+{
+  "name": "mods-roberto",
+  "version": "0.1.0",
+  "description": "Pannello dei codici di Roberto, otto modalità richiamabili con un comando, barra di stato e tema sobrio.",
+  "author": { "name": "RBiscio" },
+  "types": "./types/index.d.ts"
+}

@@ -16,6 +16,11 @@
       "description": "Applica a ogni richiesta di lavoro il metodo Proponi–Prova–Componi di Harness² (Google Research), senza chiamate a modelli esterni."
     },
     {
+      "name": "mods-roberto",
+      "source": "./plugins/mods-roberto",
+      "description": "Mod per Claude Code: pannello con i 100 codici, otto modalità richiamabili con un comando, barra di stato e tema sobrio."
+    },
+    {
       "name": "ruflo-core",
       "source": {
         "source": "git-subdir",

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // I plugin di Claude Code non fanno parte del gestionale.
+    "plugins/**",
   ]),
 ]);
 
