@@ -16,3 +16,7 @@ Reparti: academic, design, engineering, finance, game-development, gis, healthca
 ## Metodo Harness²
 
 Per ogni lavoro sostanziale (più passaggi, documento, codice, analisi, decisione) applica il metodo in `plugins/harness2/skills/harness2/SKILL.md`. Per domande brevi e modifiche banali rispondi direttamente.
+
+## Gestionale "artigian intelligence"
+
+@AGENTS.md
