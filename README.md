@@ -5,7 +5,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 Create a `.env` file:
 
 ```bash
-DATABASE_URL="file:./dev.db"
+DATABASE_URL="file:./dev.db?connection_limit=1"
 NEXTAUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="" # required: paste the output of `openssl rand -base64 32`
 ```

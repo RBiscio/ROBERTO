@@ -46,7 +46,8 @@ export default function AdminEstimates() {
         generatePDF(estimate);
         fetchEstimates();
       } else {
-        alert("Error approving estimate");
+        const data = await res.json().catch(() => null);
+        alert(data?.message ?? "Error approving estimate");
       }
     } catch (err) {
       alert("Error approving estimate");
