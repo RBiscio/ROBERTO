@@ -1,0 +1,38 @@
+{
+  "azienda": "Caso didattico del tavolo (dati inventati)",
+  "unita": "euro",
+  "tolleranza": 0.01,
+  "infragruppo": "operativo",
+  "esercizi": {
+    "2026": {
+      "stato_patrimoniale": {
+        "crediti_soci": 0, "imm_immateriali": 0, "imm_materiali": 4000,
+        "partecipazioni_e_titoli_imm": 0, "crediti_finanziari_imm": 0,
+        "rimanenze": 2000, "crediti_clienti": 3000, "crediti_infragruppo": 0,
+        "crediti_tributari": 0, "altri_crediti": 0, "attivita_finanziarie_correnti": 0,
+        "disponibilita_liquide": 7800, "ratei_risconti_attivi": 0,
+        "patrimonio_netto": 10300, "fondi_rischi": 0, "tfr": 0,
+        "debiti_banche": 4000, "altri_debiti_finanziari": 0, "debiti_fornitori": 2000,
+        "debiti_infragruppo": 0, "debiti_tributari": 500, "debiti_previdenziali": 0,
+        "altri_debiti": 0, "ratei_risconti_passivi": 0,
+        "crediti_oltre_12m": 0, "debiti_oltre_12m": 4000,
+        "totale_attivo": 16800, "totale_passivo": 16800
+      },
+      "conto_economico": {
+        "ricavi": 10000, "var_rimanenze_prodotti": 0, "lavori_interni": 0, "altri_ricavi": 0,
+        "materie": 2000, "servizi": 6000, "godimento_beni_terzi": 0,
+        "var_rimanenze_materie": -2000, "oneri_diversi": 0,
+        "personale": 0, "svalutazione_crediti": 0,
+        "ammortamenti": 1000, "svalutazioni_immobilizzazioni": 0, "accantonamenti": 0,
+        "proventi_finanziari": 0, "oneri_finanziari": 200, "utili_perdite_cambi": 0,
+        "rettifiche_finanziarie": 0, "imposte": 500, "utile_netto": 2300
+      },
+      "rendiconto": {"cassa_iniziale": 8000, "flusso_operativo": 800, "flusso_investimento": -5000, "flusso_finanziamento": 4000}
+    }
+  },
+  "scenari": {
+    "migliore": {"crescita_ricavi": 0.20, "mol_su_ricavi": 0.42, "ccnc_su_ricavi": 0.20, "investimenti": 0, "ammortamenti": 1000, "oneri_finanziari": 200, "aliquota_imposte": 0.28, "dividendi": 0},
+    "realista": {"crescita_ricavi": 0.05, "mol_su_ricavi": 0.40, "ccnc_su_ricavi": 0.30, "investimenti": 0, "ammortamenti": 1000, "oneri_finanziari": 200, "aliquota_imposte": 0.28, "dividendi": 0},
+    "peggiore": {"crescita_ricavi": -0.20, "mol_su_ricavi": 0.25, "ccnc_su_ricavi": 0.45, "investimenti": 0, "ammortamenti": 1000, "oneri_finanziari": 200, "aliquota_imposte": 0.28, "dividendi": 0}
+  }
+}

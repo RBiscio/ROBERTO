@@ -1,6 +1,6 @@
 {
   "name": "roberto-plugins",
-  "description": "Plugin personali di RBiscio: agency-agents e i 49 plugin di Ruflo (ruvnet/ruflo), fissati al commit df1204f",
+  "description": "Plugin personali di RBiscio: agency-agents, harness2, bilancio-in-pratica e i 49 plugin di Ruflo (ruvnet/ruflo), fissati al commit df1204f",
   "owner": {
     "name": "RBiscio"
   },
@@ -14,6 +14,11 @@
       "name": "harness2",
       "source": "./plugins/harness2",
       "description": "Applica a ogni richiesta di lavoro il metodo Proponi–Prova–Componi di Harness² (Google Research), senza chiamate a modelli esterni."
+    },
+    {
+      "name": "bilancio-in-pratica",
+      "source": "./plugins/bilancio-in-pratica",
+      "description": "Legge un bilancio italiano, controlla le analisi già fatte e allena con quiz e casi. I calcoli li fa uno script che si ferma se una quadratura non torna."
     },
     {
       "name": "ruflo-core",

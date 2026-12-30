@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilancio in pratica · Quiz</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--text:#344d5c;--navy:#123748;--mint:#e8f4ec;--line:#c6d9db;--cream:#fbfaf5;--green:#165039;--rust:#7b3524;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:#edf4f3;line-height:1.55} main{max-width:760px;margin:auto;padding:clamp(16px,4vw,36px)} header{background:var(--navy);color:#fff;padding:clamp(22px,5vw,36px);border-radius:20px 20px 0 0} header p{margin:0;color:#e3efef} .kicker{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.06;margin:.4rem 0 .75rem}.panel{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:clamp(16px,4vw,30px)} .meta{display:flex;justify-content:space-between;gap:12px;color:var(--text);font-size:.93rem;font-weight:700} progress{width:100%;height:.65rem;display:block;margin:.5rem 0 1.4rem;accent-color:var(--green)} details{background:var(--cream);border:1px solid #e3dfd1;border-radius:12px;padding:11px 15px;margin-bottom:1.3rem}summary{cursor:pointer;font-weight:700} details p{margin:.5rem 0 0;font-size:.95rem;color:var(--text)} h2{line-height:1.28;margin:.2rem 0 .75rem;font-size:clamp(1.25rem,4vw,1.55rem)} .answers{display:grid;gap:.65rem;margin:1.1rem 0}.choice{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:48px;display:flex;align-items:baseline;gap:10px}.choice:hover:not([aria-disabled=true]){background:#eff7f7;border-color:#789d9f}.choice .letter{color:#315d61;font-weight:800;flex:none}.choice[aria-disabled=true]{cursor:default}.choice.correct{background:var(--mint);border-color:#5c977b}.choice.wrong{background:#fff0e8;border-color:#c98c79} button:focus-visible,summary:focus-visible{outline:3px solid #21687a;outline-offset:3px} .primary{font:inherit;font-weight:750;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:11px 17px;cursor:pointer;min-height:46px}.feedback{background:#f1f6f7;border-left:4px solid #5a8689;padding:12px 14px;margin:1rem 0;border-radius:4px 9px 9px 4px}.feedback p{margin:.3rem 0 0}.correcttext{color:var(--green)}.wrongtext{color:var(--rust)}.card{padding:10px 0;border-top:1px solid var(--line)}.card p{margin:.2rem 0 .55rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap} footer{font-size:.83rem;color:var(--text);padding:10px 3px 0}[hidden]{display:none!important}.session{display:block;font-weight:700;margin-bottom:1.2rem}select{display:block;width:100%;margin-top:.35rem;min-height:46px;padding:8px 12px;font:inherit;color:var(--ink);background:#fff;border:1px solid #6b8c90;border-radius:10px}select:focus-visible{outline:3px solid #21687a;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Finance e controllo di gestione</p>
+<h1>Bilancio in pratica</h1>
+<p>16 scenari in tre sessioni. Rispondi e controlla subito il ragionamento.</p>
+</header>
+<section class="panel" aria-label="Quiz sul bilancio">
+<label class="session" for="session">Che cosa vuoi ripassare?
+<select id="session"><option value="0">Tutte le sessioni</option><option value="1">1 · Bilancio, COIN e PFN</option><option value="2">2 · Redditività e leva</option><option value="3">3 · Liquidità e flussi</option></select></label>
+<div id="quiz">
+<div class="meta"><span id="step"></span><span id="points"></span></div>
+<label class="sr-only" for="bar">Domande completate</label><progress id="bar" max="16" value="0"></progress>
+<details><summary>Apri i dati del caso base</summary><p>Valori in <strong>k€</strong> (migliaia di euro), senza IVA. Cassa e patrimonio netto iniziali: 8. Prestito: 4, senza quote entro 12 mesi. Tavolo pagato: 5, quota annua: 1. Merci pagate e rimaste in scorta: 2. Servizi venduti: 10, incassati: 7. Altri costi operativi: 6, di cui 4 pagati. Interessi pagati: 0,2. Imposte rilevate ma non pagate: 0,5.</p><p>Per la PFN usa <strong>debiti finanziari − cassa</strong>. Nel COIN sottrai i debiti verso fornitori e quelli tributari. Le domande che non citano il caso base danno da sole tutti i numeri.</p></details>
+<p id="topic" class="kicker"></p>
+<h2 id="question" tabindex="-1"></h2>
+<div id="answers" class="answers" aria-label="Opzioni di risposta"></div>
+<div id="feedback" aria-live="polite"></div>
+<button id="next" class="primary" type="button" hidden>Prossima domanda</button>
+</div>
+<section id="result" hidden aria-labelledby="finalTitle">
+<h2 id="finalTitle" tabindex="-1"></h2>
+<p id="finalNote"></p>
+<div id="review"></div>
+<button type="button" id="retry" class="primary">Ricomincia il quiz</button>
+</section>
+<noscript><p>Per rispondere, apri questo file in un browser con JavaScript attivo. Non serve una connessione a Internet.</p></noscript>
+</section>
+<footer>Materiale didattico · Il quiz non invia né salva le tue risposte.</footer>
+</main>
+<script type="application/json" id="domande">
+[
+{"sessione": 1, "tema": "Ammortamento", "domanda": "Compri e paghi il tavolo da 5.000 €. La quota annua è 1.000 €. Quali valori registri nel primo anno?", "risposte": ["Costo 5.000 €, uscita 1.000 €, valore finale del bene 4.000 €.", "Costo 1.000 €, uscita 5.000 €, valore finale del bene 4.000 €.", "Costo 1.000 €, uscita 1.000 €, valore finale del bene 5.000 €."], "corretta": 1, "spiegazione": "Il conto economico registra la quota di 1.000 €. Il rendiconto registra i 5.000 € pagati tra gli investimenti. Nello stato patrimoniale resta un bene da 4.000 €, al netto della quota."},
+{"sessione": 1, "tema": "Competenza", "domanda": "Vendi servizi per 10 k€ e il cliente ti paga 7 entro l’anno. Dove finiscono i 3 k€ ancora da riscuotere?", "risposte": ["Tra i crediti nello stato patrimoniale. I ricavi dell’anno restano 10 k€.", "Tra i ricavi dell’anno dopo. Nell’anno corrente rilevi solo 7 k€ di ricavi.", "Nella cassa di fine anno, perché hai già fatturato."], "corretta": 0, "spiegazione": "Hai già reso i servizi: il ricavo è di competenza dell’anno. La parte non incassata è un credito, non cassa."},
+{"sessione": 1, "tema": "Utile e cassa", "domanda": "Nel caso base l’utile netto è 2,3 k€. Quale frase descrive correttamente la cassa?", "risposte": ["Per effetto dell’utile, la cassa cresce da 8 a 10,3 k€.", "La cassa è 8,8 k€: il flusso operativo di +0,8 è l’unico da considerare.", "La cassa cala da 8 a 7,8 k€, nonostante l’utile."], "corretta": 2, "spiegazione": "La cassa finale è 8 + 0,8 di flusso operativo − 5 di investimento + 4 di finanziamento = 7,8. L’utile non misura la variazione della cassa."},
+{"sessione": 1, "tema": "Investimento operativo", "domanda": "Al 31/12 hai tavolo netto 4, crediti clienti 3, scorte 2, fornitori da pagare 2 e debiti tributari 0,5 (tutto in k€). Quanto vale il COIN?", "risposte": ["9 k€: sommo tutte le attività operative.", "6,5 k€: sottraggo le passività operative dalle attività operative.", "2,5 k€: sottraggo dalle attività operative anche il prestito di 4 k€."], "corretta": 1, "spiegazione": "4 + 3 + 2 − 2 − 0,5 = 6,5. Il prestito è una fonte finanziaria: entra nella PFN, non si sottrae nel COIN."},
+{"sessione": 1, "tema": "Posizione finanziaria netta", "domanda": "Hai 7,8 k€ in cassa e un prestito bancario di 4 k€. Come interpreti la PFN con la convenzione di questo quiz?", "risposte": ["È −3,8 k€: la cassa supera il debito, ma il prestito esiste ancora.", "È +3,8 k€: la cassa supera il debito, quindi il valore deve essere positivo.", "È zero: quando la cassa supera il debito, il prestito non conta più."], "corretta": 0, "spiegazione": "4 − 7,8 = −3,8 k€. Il segno indica cassa superiore ai debiti finanziari inclusi. Non significa che l’impresa non abbia debiti."},
+{"sessione": 1, "tema": "Incasso anticipato", "domanda": "Riparti dal caso base. Il cliente paga gli ultimi 3 k€ prima del 31/12, anziché l’anno dopo. Che cosa cambia?", "risposte": ["L’utile aumenta a 5,3 k€; COIN e PFN restano uguali.", "L’utile non cambia; la cassa e il COIN aumentano entrambi di 3 k€.", "L’utile resta 2,3 k€; il COIN scende a 3,5 k€ e la PFN diventa −6,8 k€."], "corretta": 2, "spiegazione": "Il ricavo era già rilevato. I crediti calano a zero e la cassa sale a 10,8. Diminuisce il capitale impiegato nei clienti e cresce la cassa che sottrai nella PFN."},
+{"sessione": 1, "tema": "Scadenze", "domanda": "Le attività correnti del caso base sono 12,8 k€, le rimanenze 2 e le passività correnti 2,5. Quanto vale il quick ratio, escludendo le scorte?", "risposte": ["5,12: divido tutte le attività correnti per le passività correnti.", "4,32: sottraggo le scorte prima della divisione.", "10,3: sottraggo le passività correnti dalle attività correnti."], "corretta": 1, "spiegazione": "(12,8 − 2) ÷ 2,5 = 4,32. Il 5,12 è invece il current ratio; 10,3 k€ è il capitale circolante netto finanziario."},
+{"sessione": 1, "tema": "Prestito o utile?", "domanda": "Dal caso base ricevi un finanziamento aggiuntivo di 2 k€ e lo lasci in cassa. Nessun interesse o commissione entro il 31/12. Che effetto ha su utile, COIN e PFN?", "risposte": ["Nessuno dei tre cambia: debiti finanziari e cassa salgono della stessa cifra.", "Utile e cassa crescono entrambi di 2 k€, mentre il COIN resta invariato.", "La PFN peggiora di 2 k€ perché aumenta il debito, anche se la cassa sale."], "corretta": 0, "spiegazione": "La cassa sale da 7,8 a 9,8 e il prestito da 4 a 6: la PFN resta 6 − 9,8 = −3,8 k€. Non è un ricavo e non cambia le voci operative, quindi utile e COIN non cambiano."},
+{"sessione": 2, "tema": "ROI e ROS", "domanda": "Nel caso base il MON è 3 k€, i ricavi 10 e il COIN 6,5. Che cosa dicono ROS e ROI?", "risposte": ["ROS 46,2% e ROI 30%: il primo misura il capitale, il secondo le vendite.", "ROS 30% e ROI 30%: il numeratore è lo stesso, quindi coincidono.", "ROS 30% e ROI 46,2%: 30 € ogni 100 di vendite, 46,2 € ogni 100 di capitale operativo."], "corretta": 2, "spiegazione": "Il numeratore è il MON in entrambi i casi. Cambia il denominatore: 3 ÷ 10 = 30% sulle vendite, 3 ÷ 6,5 = 46,2% sul capitale operativo."},
+{"sessione": 2, "tema": "Triangolo Du Pont", "domanda": "L’impresa Alfa ha ROS 12% e rotazione 0,5. L’impresa Beta ha ROS 2% e rotazione 3. Quale ha il ROI più alto?", "risposte": ["Nessuna delle due: entrambe hanno un ROI del 6%.", "Alfa: un margine sei volte più alto dà sempre un ROI più alto.", "Beta: conta solo quante volte gira il capitale."], "corretta": 0, "spiegazione": "ROI = ROS × rotazione: 12% × 0,5 = 6% e 2% × 3 = 6%. Stesso rendimento con modelli opposti: Alfa vive di margine, Beta di volumi."},
+{"sessione": 2, "tema": "Leva finanziaria", "domanda": "COIN 500, PFN 300, patrimonio netto 200, MON 60. Il debito costa il 5%, le imposte sono il 25%. Quanto vale il ROE, e quanto varrebbe senza debito?", "risposte": ["16,9% in entrambi i casi: il debito non cambia il rendimento per i soci.", "16,9% con il debito, 9% senza: il ROI del 12% supera il costo del debito.", "9% con il debito, 16,9% senza: gli interessi riducono sempre il ROE."], "corretta": 1, "spiegazione": "Con debito: 60 − 15 di interessi = 45, meno il 25% = 33,75, diviso 200 = 16,9%. Senza debito: 60 meno il 25% = 45, diviso 500 = 9%. La leva aiuta perché il ROI (12%) supera il ROD (5%). Aumenta anche il rischio."},
+{"sessione": 2, "tema": "Leva al contrario", "domanda": "Il ROI scende al 4% e il debito continua a costare il 6%. Che effetto ha altro debito sul ROE?", "risposte": ["Lo alza: con più debito serve meno capitale dei soci.", "Non lo cambia: il ROE dipende solo dal ROI.", "Lo abbassa: ogni euro preso a prestito rende meno di quanto costa."], "corretta": 2, "spiegazione": "La differenza ROI − ROD è negativa (4% − 6% = −2%) e si moltiplica per il rapporto tra debito e patrimonio netto. Più debito significa ROE più basso."},
+{"sessione": 3, "tema": "Dal MOL alla cassa", "domanda": "Il MOL è 90. Nell’anno i crediti verso clienti crescono di 40, le scorte di 25 e i debiti verso fornitori di 15. Quanta cassa produce il ciclo operativo corrente?", "risposte": ["40: il capitale circolante commerciale assorbe 50.", "90: il MOL è già cassa, perché esclude gli ammortamenti.", "10: sottraggo dal MOL tutte e tre le variazioni."], "corretta": 0, "spiegazione": "Variazione del circolante commerciale: 40 + 25 − 15 = 50. La cassa è 90 − 50 = 40. Il MOL è un flusso potenziale. I fornitori che crescono trattengono cassa in azienda, quindi si sottraggono dall’assorbimento."},
+{"sessione": 3, "tema": "Free cash flow", "domanda": "Flusso operativo +40, investimenti −70, nuovo prestito +20. Quali sono free cash flow e variazione della cassa?", "risposte": ["Free cash flow −10, variazione della cassa −10.", "Free cash flow −30, variazione della cassa −10.", "Free cash flow +40, variazione della cassa −30."], "corretta": 1, "spiegazione": "Il free cash flow si ferma prima dei finanziamenti: 40 − 70 = −30. Il prestito copre 20, quindi la cassa scende di 10. Un valore negativo in un anno di forte investimento non è di per sé un allarme."},
+{"sessione": 3, "tema": "Perimetro della PFN", "domanda": "Debiti verso banche 100, cassa 30, partecipazioni in controllate 90. Un collega scrive: «PFN −20, l’impresa non ha debito netto». Che cosa rispondi?", "risposte": ["Ha ragione: tutte le attività finanziarie si sottraggono dai debiti.", "Ha torto: la PFN è 100, perché la cassa non si sottrae.", "Va corretto: senza le partecipazioni, che non sono liquide, la PFN è +70."], "corretta": 2, "spiegazione": "100 − 30 = 70 di debito netto. Le partecipazioni non pagano una rata in scadenza, salvo venderle. Sottrarle porta a −20 e ribalta il giudizio. Se le includi, dichiaralo e mostra entrambi i valori."},
+{"sessione": 3, "tema": "Entro e oltre 12 mesi", "domanda": "L’attivo circolante è 120 e comprende 30 di crediti che incasserai tra 18 mesi. Le passività correnti sono 100. Quanto vale il current ratio?", "risposte": ["0,90: i 30 incassabili oltre l’anno non coprono debiti a breve.", "1,20: conta la voce di bilancio, non la scadenza.", "1,50: i 30 vanno sommati, perché sono comunque crediti."], "corretta": 0, "spiegazione": "(120 − 30) ÷ 100 = 0,90. Lo schema civilistico tiene quei crediti nell’attivo circolante, ma per la liquidità conta quando incassi. Il giudizio passa da «copre» a «non copre»."}
+]
+</script>
+<script>
+"use strict";
+const all = JSON.parse(document.getElementById("domande").textContent);
+let questions = all;
+const el = id => document.getElementById(id);
+let index=0, score=0, answered=false, outcomes=[];
+function paint(focus){
+  const q=questions[index];
+  el("step").textContent='Domanda '+(index+1)+' di '+questions.length;
+  el("points").textContent='Punti: '+score;
+  el("bar").max=questions.length;
+  el("bar").value=index;
+  el("topic").textContent='Sessione '+q.sessione+' · '+q.tema;
+  el("question").textContent=q.domanda;
+  el("answers").replaceChildren();
+  el("feedback").replaceChildren();
+  el("next").hidden=true;
+  answered=false;
+  q.risposte.forEach((value,i)=>{
+    const button=document.createElement("button"), letter=document.createElement("span");
+    button.type="button"; button.className="choice";
+    letter.className="letter"; letter.textContent="ABC"[i]+".";
+    button.append(letter,document.createTextNode(value));
+    button.addEventListener("click",()=>answer(i));
+    el("answers").append(button);
+  });
+  if(focus)el("question").focus();
+}
+function answer(choice){
+  if(answered)return;
+  answered=true;
+  const q=questions[index], okay=choice===q.corretta;
+  if(okay)score++;
+  outcomes.push(okay);
+  Array.from(el("answers").children).forEach((b,i)=>{
+    b.setAttribute("aria-disabled","true");
+    b.tabIndex=-1;
+    if(i===q.corretta)b.classList.add("correct");
+    else if(i===choice)b.classList.add("wrong");
+  });
+  const box=document.createElement("div"), heading=document.createElement("strong"), copy=document.createElement("p");
+  box.className="feedback";
+  heading.className=okay?"correcttext":"wrongtext";
+  heading.textContent=okay?"Risposta corretta.":"Non ancora. Risposta corretta: "+("ABC"[q.corretta])+".";
+  copy.textContent=q.spiegazione;
+  box.append(heading,copy);
+  el("feedback").append(box);
+  el("points").textContent='Punti: '+score;
+  el("bar").value=index+1;
+  el("next").textContent=index===questions.length-1?"Vedi il risultato":"Prossima domanda";
+  el("next").hidden=false;
+}
+function finish(){
+  el("quiz").hidden=true; el("result").hidden=false;
+  el("finalTitle").textContent='Risultato: '+score+' su '+questions.length;
+  el("finalNote").textContent=score===questions.length?"Hai risposto correttamente a tutti gli scenari. Ora prova a leggere un bilancio vero con lo stesso metodo.":"Ripassa qui sotto i passaggi in cui hai sbagliato, poi riprova il quiz.";
+  el("review").replaceChildren();
+  questions.forEach((q,i)=>{
+    if(outcomes[i])return;
+    const div=document.createElement("div"), strong=document.createElement("strong"), copy=document.createElement("p");
+    div.className="card"; strong.textContent=q.tema; copy.textContent=q.spiegazione;
+    div.append(strong,copy); el("review").append(div);
+  });
+  el("finalTitle").focus();
+}
+el("next").addEventListener("click",()=>{if(!answered)return; if(index===questions.length-1)finish(); else {index++;paint(true);}});
+function restart(focus){index=0;score=0;outcomes=[];el("result").hidden=true;el("quiz").hidden=false;paint(focus);}
+el("retry").addEventListener("click",()=>restart(true));
+el("session").addEventListener("change",()=>{const n=Number(el("session").value);questions=n?all.filter(q=>q.sessione===n):all;restart(false);});
+paint(false);
+</script>
+</body>
+</html>

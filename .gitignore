@@ -44,3 +44,6 @@ next-env.d.ts
 .env
 dev.db
 *.db-journal
+
+# python
+__pycache__/
