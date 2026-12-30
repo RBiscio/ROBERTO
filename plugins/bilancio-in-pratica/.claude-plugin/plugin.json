@@ -1,0 +1,6 @@
+{
+  "name": "bilancio-in-pratica",
+  "version": "1.0.0",
+  "description": "Legge un bilancio italiano, controlla le analisi già fatte e allena con quiz e casi. I calcoli li fa uno script che si ferma se una quadratura non torna.",
+  "author": { "name": "RBiscio" }
+}
